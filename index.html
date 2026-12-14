@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fantasy Paulistão 2027</title>
+<meta name="description" content="Liga de fantasy do Paulistão 2027 entre amigos, estilo Cartola.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121010);--ink:light-dark(#151515,#f3efe8);--mut:light-dark(#62605c,#aaa39a);--line:light-dark(#e5e1db,#2d2926);--card:light-dark(#f5f3ef,#1d1a18);--red:light-dark(#b0001a,#c4142c);--gold:#ffcc00;--pitch:light-dark(#1d7a3b,#165c2c);--ok:light-dark(#0f7a36,#3fc26f);--bad:light-dark(#b0001a,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}h3{font-size:22px;margin-bottom:8px}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+button.pri{background:var(--red);color:#fff;border-color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}
+input,select{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px}.mut{color:var(--mut)}.small{font-size:14px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}th{font-size:14px;color:var(--mut);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--red);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;padding-block:28px 20px}
+header h1{font-size:clamp(36px,6vw,56px)}header h1 b{color:var(--gold)}
+header p{margin:6px 0 0;opacity:.9}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(0,0,0,.28);padding:8px 14px;border-radius:99px;font-weight:600}
+.pill button{min-height:32px;padding:0 10px;background:#fff;color:#151515;border:0}
+.pill i{width:10px;height:10px;border-radius:50%;background:var(--gold)}
+nav{background:var(--red);border-top:1px solid rgba(255,255,255,.2);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 14px;font-weight:600;opacity:.8;border-bottom:3px solid transparent}
+nav a[aria-current]{opacity:1;border-color:var(--gold)}
+</style>
+<header><div class="wrap">
+<div><h1>Fantasy <b>Paulistão</b> 2027</h1><p>Liga dos amigos · regras Cartola · atualização a cada rodada · <a href="#regras" style="color:#fff">regras</a></p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><div id="status" class="pill"><i></i><span>Conectando…</span></div><span id="who" class="pill" hidden></span></div>
+</div></header>
+<nav><div class="wrap" id="tabs"></div></nav>
+
+<style>
+main{padding-block:28px 56px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border-radius:14px;padding:18px}
+.big{font-family:"Barlow Condensed";font-size:52px;font-weight:700;line-height:1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}
+.kpis div{background:var(--card);border-radius:12px;padding:14px}.kpis b{display:block;font-family:"Barlow Condensed";font-size:32px;line-height:1.1}
+.note{background:light-dark(#fff6cc,#2e2708);border-radius:12px;padding:14px 16px;margin:0 0 18px}
+.pitch{background:repeating-linear-gradient(0deg,var(--pitch) 0 44px,color-mix(in srgb,var(--pitch) 88%,#000) 44px 88px);border-radius:16px;padding:18px 10px;display:grid;gap:18px;position:relative;min-height:440px;align-content:space-around}
+.pitch::before{content:"";position:absolute;inset:12px;border:2px solid rgba(255,255,255,.45);border-radius:8px;pointer-events:none}
+.pitch::after{content:"";position:absolute;left:12px;right:12px;top:50%;border-top:2px solid rgba(255,255,255,.45);pointer-events:none}
+.row{display:flex;justify-content:space-around;gap:6px;position:relative;z-index:1}
+.slot{width:84px;text-align:center;color:#fff;background:none;border:0;padding:0;min-height:44px}
+.slot .sh{width:44px;height:44px;margin:0 auto 4px;border-radius:50%;background:#fff;color:#151515;display:grid;place-items:center;font-weight:700;font-size:13px;position:relative;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.slot.empty .sh{background:rgba(255,255,255,.18);color:#fff;border:2px dashed rgba(255,255,255,.7);box-shadow:none}
+.slot .nm{font-size:13px;font-weight:600;line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.6);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot .pr{font-size:12px;opacity:.9}
+.cap{position:absolute;top:-6px;right:-8px;background:var(--gold);color:#151515;width:22px;height:22px;border-radius:50%;font-size:12px;display:grid;place-items:center}
+.tec{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:12px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.bar .grow{flex:1 1 160px}
+.money b{font-family:"Barlow Condensed";font-size:24px}
+.list{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.list table td{vertical-align:middle}.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;background:var(--line)}
+.st-provavel{color:var(--ok)}.st-duvida{color:#c78a00}.st-lesionado,.st-suspenso{color:var(--bad)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-wrap:wrap}.seg button{border:0;border-radius:0;background:none}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.me td{background:light-dark(#fff6cc,#2e2708)}
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.duel{background:var(--card);border-radius:12px;padding:14px}.duel div{display:flex;justify-content:space-between;padding:6px 0}.duel .w{font-weight:700}
+.match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.match .r{text-align:right}.match .sc{font-family:"Barlow Condensed";font-size:24px;font-weight:700;min-width:64px;text-align:center}
+.prz{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;z-index:9;max-width:90vw}
+.rules td:last-child{font-weight:700;text-align:right}
+form.inl{display:grid;gap:10px;max-width:420px}
+</style>
+<main class="wrap" id="view"><p class="mut">Carregando a liga…</p></main>
+<div id="msg" class="msg" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r2=x=>Math.round(x*100)/100;
+const fmt=x=>(x==null?'–':r2(x).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}));
+const CL=[['cor','Corinthians','COR'],['pal','Palmeiras','PAL'],['san','Santos','SAN'],['spa','São Paulo','SAO'],['rbb','Red Bull Bragantino','RBB'],['mir','Mirassol','MIR'],['nov','Novorizontino','NOV'],['por','Portuguesa','POR'],['bot','Botafogo-SP','BOT'],['fer','Ferroviária','FER'],['gua','Guarani','GUA'],['sbe','São Bernardo','SBE'],['cap','Capivariano','CAP'],['jun','Juventus','JUV'],['pri','Primavera','PRI'],['nor','Noroeste','NOR']].map(([id,n,s])=>({id,n,s}));
+const CLM=Object.fromEntries(CL.map(c=>[c.id,c]));
+const sig=id=>CLM[id]?.s||String(id||'').toUpperCase();
+const POS={GOL:'Goleiro',LAT:'Lateral',ZAG:'Zagueiro',MEI:'Meia',ATA:'Atacante',TEC:'Técnico'};
+const ESQ={'3-4-3':{LAT:0,ZAG:3,MEI:4,ATA:3},'3-5-2':{LAT:0,ZAG:3,MEI:5,ATA:2},'4-3-3':{LAT:2,ZAG:2,MEI:3,ATA:3},'4-4-2':{LAT:2,ZAG:2,MEI:4,ATA:2},'4-5-1':{LAT:2,ZAG:2,MEI:5,ATA:1},'5-3-2':{LAT:2,ZAG:3,MEI:3,ATA:2},'5-4-1':{LAT:2,ZAG:3,MEI:4,ATA:1}};
+const need=f=>({GOL:1,TEC:1,...ESQ[f]});
+const SC={G:8,A:5,SG:5,DP:7,GS:-1,CA:-1,CV:-3,GC:-3,PP:-4,TT:1.5,EN:0.5,V:1};
+const STN={provavel:'provável',duvida:'dúvida',lesionado:'lesionado',suspenso:'suspenso'};
+const SCT={V:5,E:1,D:-2,SG:2};
+const SCN={G:'Gol',A:'Assistência',SG:'Jogo sem sofrer gol (GOL, LAT, ZAG)',DP:'Defesa de pênalti',GS:'Gol sofrido (goleiro)',CA:'Cartão amarelo',CV:'Cartão vermelho',GC:'Gol contra',PP:'Pênalti perdido',TT:'Começou como titular',EN:'Entrou no decorrer do jogo',V:'Vitória do time (se jogou)'};
+const SCTN={V:'Vitória',E:'Empate',D:'Derrota',SG:'Time não sofreu gol'};
+const TABS=[['inicio','Início'],['escalar','Escalar'],['liga','Liga'],['confronto','Confronto'],['matamata','Mata-mata'],['jogos','Jogos'],['vaquinha','Vaquinha'],['regras','Regras']];
+const FIN0={insc:50,div:{geral:50,mm:20,conf:15,mitos:15},pagos:{}};
+const SB='https://rdxjrxjddtdtkliiligy.supabase.co',KEY='sb_publishable_IO5oeFeEkNKsJSPBL8EyJw_yxsGUxmw';
+const H={apikey:KEY,'Content-Type':'application/json'};
+async function get(path){let out=[],from=0;for(;;){const r=await fetch(`${SB}/rest/v1/${path}`,{headers:{...H,Range:`${from}-${from+999}`}});if(!r.ok)throw new Error('Falha ao ler '+path.split('?')[0]);const j=await r.json();out=out.concat(j);if(j.length<1000)return out;from+=1000}}
+async function rpc(fn,body){const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:'POST',headers:H,body:JSON.stringify(body)});const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch{}if(!r.ok)throw new Error(j?.message||'Erro '+r.status);if(j===false)throw new Error('PIN incorreto');if(j&&j.erro)throw new Error(j.erro);if(typeof j==='string'&&j.startsWith('ERRO:'))throw new Error(j.slice(6));return j}
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const auth=LS.get('fp27')||{};
+const S={cfg:null,atl:{},rod:{},times:{},me:auth.id||null,pin:auth.pin||null,adm:LS.get('fp27adm'),as:null,owner:false,db:null,draft:null,demo:null,f:{pos:'',cl:'',q:'',ord:'p'},ligaV:'geral',jr:null,off:false,err:''};
+
+const toast=t=>{const m=$('#msg');m.textContent=t;m.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>m.hidden=true,3200)};
+const rounds=()=>Object.values(S.rod).filter(r=>r&&r.n).sort((a,b)=>a.n-b.n);
+const rod=n=>S.rod['r'+n];
+const hasData=n=>{const r=rod(n);return !!r&&(r.fechada||Object.keys(r.s||{}).length>0)};
+const cur=()=>S.cfg?.rodada||1;
+const mercado=()=>S.cfg?.mercado||'pre';
+const aberto=()=>mercado()==='aberto'&&(!S.cfg?.fechamento||Date.now()<Date.parse(S.cfg.fechamento));
+const atlPts=(s,pos)=>{if(!s)return 0;const T=pos==='TEC'?SCT:SC;let p=0;for(const k in s)if(T[k])p+=T[k]*(+s[k]||0);return r2(p)};
+const apts=(id,pos,n)=>atlPts(rod(n)?.s?.[id],pos);
+const eff=(t,n)=>{for(let k=n;k>=1;k--)if(t?.['e'+k])return t['e'+k];return null};
+const tpts=(t,n)=>{const L=eff(t,n);if(!L||!hasData(n))return null;let s=0;for(const a of L.a||[]){let v=apts(a.id,a.pos,n);if(a.id===L.c)v*=1.5;s+=v}return r2(s)};
+const patr=t=>{let P=100;for(const r of rounds()){if(!r.fechada)continue;const L=eff(t,r.n);if(!L)continue;for(const a of L.a||[]){const pr=r.preco?.[a.id];if(pr)P+=(+pr[1]||0)-(+pr[0]||0)}}return r2(P)};
+const tname=id=>S.times[id]?.nome||'Time sem nome';
+const cname=id=>S.times[id]?.cartola||'';
+const ids=()=>Object.keys(S.times).sort();
+const parts=()=>(S.cfg?.participantes?.length?S.cfg.participantes.filter(i=>S.times[i]):ids());
+const rank=(a,b)=>{const out=ids().map(id=>{let tot=0,last=null;for(const r of rounds()){if(r.n<a||r.n>b)continue;const p=tpts(S.times[id],r.n);if(p!=null){tot+=p;last=p}}return{id,tot:r2(tot),last}});return out.sort((x,y)=>y.tot-x.tot)};
+const lastN=()=>{const r=rounds().filter(r=>hasData(r.n));return r.length?r[r.length-1].n:null};
+const media=id=>{let s=0,j=0;const a=S.atl[id];for(const r of rounds()){const sc=r.s?.[id];if(sc){s+=atlPts(sc,a?.pos);j++}}return j?r2(s/j):null};
+const when=iso=>{try{return new Date(iso).toLocaleString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch{return iso}};
+
+function pairs(list,n){const a=[...list];if(a.length<2)return[];if(a.length%2)a.push(null);const k=a.length,m=(n-1)%(k-1),rest=a.slice(1),rot=rest.slice(rest.length-m).concat(rest.slice(0,rest.length-m)),arr=[a[0],...rot],o=[];for(let i=0;i<k/2;i++)o.push([arr[i],arr[k-1-i]]);return o}
+function confronto(){const P=parts(),T={};P.forEach(id=>T[id]={id,pt:0,v:0,e:0,d:0,pp:0});const res=[];for(let n=1;n<=8;n++){const pr=pairs(P,n);const done=hasData(n);const all=P.map(id=>tpts(S.times[id],n)??0);const avg=all.length?all.reduce((a,b)=>a+b,0)/all.length:0;res.push({n,done,j:pr.map(([a,b])=>{const pa=a?tpts(S.times[a],n)??0:r2(avg),pb=b?tpts(S.times[b],n)??0:r2(avg);if(done){for(const[x,mx,ot]of[[a,pa,pb],[b,pb,pa]]){if(!x)continue;const t=T[x];t.pp+=mx;if(mx>ot){t.v++;t.pt+=3}else if(mx<ot)t.d++;else{t.e++;t.pt++}}}return{a,b,pa,pb}})})}return{tab:Object.values(T).sort((x,y)=>y.pt-x.pt||y.pp-x.pp),res}}
+
+/* ---------- views ---------- */
+function vInicio(){
+  const me=S.times[S.me],n=cur(),r=rod(n),L=lastN();
+  let h='';
+  if(S.err)h+=`<p class="note">${esc(S.err)}</p>`;
+  const st=mercado()==='pre'?'Pré-temporada: os elencos entram no início de janeiro e o mercado abre antes da 1ª rodada (10/01).':aberto()?`Mercado aberto para a rodada ${n}. Fecha ${esc(when(S.cfg.fechamento))}.`:mercado()==='fim'?'Temporada encerrada.':`Rodada ${n} em andamento: mercado fechado.`;
+  h+=`<div class="grid2"><section><h2>Rodada ${n}${r?.fase?` · ${esc(r.fase)}`:''}</h2><p>${st}</p>`;
+  if(me){const rk=rank(1,99),pos=rk.findIndex(x=>x.id===S.me)+1;h+=`<div class="kpis"><div>Seu time<b>${esc(me.nome)}</b></div><div>Posição<b>${pos||'–'}º</b></div><div>Total<b>${fmt(rk[pos-1]?.tot)}</b></div><div>Última rodada<b>${fmt(L?tpts(me,L):null)}</b></div><div>Cartoletas<b>C$ ${fmt(patr(me))}</b></div></div>`;h+=`<button class="pri" data-go="escalar">${aberto()?'Escalar meu time':'Ver meu time'}</button>`}
+  else h+=`<div class="box">${entrar()}</div>`;
+  h+=`</section><section><h3>Jogos da rodada ${n}</h3>${jogosHtml(n)}</section></div>`;
+  if(L){const rk=ids().map(id=>({id,p:tpts(S.times[id],L)})).filter(x=>x.p!=null).sort((a,b)=>b.p-a.p);if(rk.length)h+=`<section style="margin-top:32px"><h3>Mito da rodada ${L}</h3><p class="big">${fmt(rk[0].p)}</p><p>${esc(tname(rk[0].id))} <span class="mut">· ${esc(cname(rk[0].id))}</span></p></section>`}
+  h+=`<p class="mut small" style="margin-top:28px">${ids().length} time(s) inscrito(s). Participantes: ${ids().map(i=>esc(tname(i))).join(', ')||'nenhum ainda'}.</p>`;
+  return h}
+function formTime(){return `<form class="inl" id="fTime"><label>Nome do time<input name="nome" required minlength="2" maxlength="30"></label><label>Seu apelido<input name="cartola" required maxlength="24"></label><label>Crie um PIN (4 a 8 números)<input name="pin" required inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password"></label><button class="pri">Criar meu time</button><p class="mut small">Guarde o PIN: é com ele que você entra em qualquer celular ou computador.</p></form>`}
+function entrar(){const L=ids();return `<h3>Entrar na liga</h3>${L.length?`<form class="inl" id="fLogin"><label>Seu time<select name="id" required><option value="">Escolha…</option>${L.map(i=>`<option value="${esc(i)}">${esc(tname(i))} · ${esc(cname(i))}</option>`).join('')}</select></label><label>PIN<input name="pin" required inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="current-password"></label><button class="pri">Entrar</button></form><h3 style="margin-top:22px">Primeira vez? Crie seu time</h3>`:''}${formTime()}`}
+function jogosHtml(n){const r=rod(n);if(!r?.jogos?.length)return `<p class="mut">Tabela desta rodada ainda não carregada.</p>`;return r.jogos.map(j=>`<div class="match"><span class="r">${esc(CLM[j.m]?.n||j.m)}</span><span class="sc">${j.gm!=null?esc(j.gm)+' × '+esc(j.gv):'×'}</span><span>${esc(CLM[j.v]?.n||j.v)}</span></div>${j.q?`<div class="mut small" style="text-align:center;margin-top:-6px;padding-bottom:6px">${esc(j.q)}</div>`:''}`).join('')}
+
+function vEscalar(){
+  const tid=(S.admOk&&S.as)||S.me;
+  const sel=S.admOk&&ids().length?`<div class="bar note"><b>Organizador:</b> escalar como <select id="asTeam" aria-label="Escalar como">${ids().map(i=>`<option value="${esc(i)}" ${i===tid?'selected':''}>${esc(tname(i))}</option>`).join('')}</select></div>`:'';
+  if(!tid||!S.times[tid])return sel+`<div class="box" style="max-width:520px">${entrar()}</div>`;
+  const me=S.times[tid];
+  const n=cur(),atl=S.demo||S.atl,demo=!!S.demo;
+  if(mercado()==='pre'&&!demo)return `<h2>Mercado ainda fechado</h2><p>Os elencos dos 16 clubes serão carregados no início de janeiro, com preços iniciais. O mercado da 1ª rodada abre logo depois e fecha antes do primeiro jogo (10/01).</p><p>Quer testar como funciona? A demonstração usa atletas fictícios e não salva nada.</p><button class="pri" id="demo">Abrir demonstração</button>`;
+  const can=demo||aberto();
+  if(!S.draft){const L=S.mine&&S.mineFor===tid?S.mine:eff(me,n);S.draft=L?JSON.parse(JSON.stringify(L)):{f:'4-3-3',a:[],c:null}}
+  const D=S.draft,P=demo?100:(S.patr?.[tid]??patr(me)),custo=r2(D.a.reduce((s,a)=>s+(+(atl[a.id]?.p??a.p)||0),0)),nd=need(D.f);
+  const by=p=>D.a.filter(a=>a.pos===p);
+  const slot=(p,i0=0,i1)=>{const got=by(p),k=i1??(nd[p]||0),o=[];for(let i=i0;i<k;i++){const a=got[i];o.push(a?`<button class="slot" data-cap="${esc(a.id)}" ${can?'':'disabled'} aria-label="${esc(a.n)}, tocar para capitão"><span class="sh">${esc(sig(a.cl))}${D.c===a.id?'<span class="cap">C</span>':''}</span><span class="nm">${esc(a.n)}</span><span class="pr">${!can&&hasData(n)?fmt(apts(a.id,a.pos,n)*(D.c===a.id?1.5:1))+' pts':'C$ '+fmt(atl[a.id]?.p??a.p)}</span></button>`:`<button class="slot empty" data-pick="${p}" ${can?'':'disabled'}><span class="sh">+</span><span class="nm">${p}</span></button>`)}return o.join('')};
+  const tec=by('TEC')[0];
+  let h=sel+(demo?`<p class="note">Demonstração com atletas fictícios. Nada é salvo. <button id="demoOff">Sair</button></p>`:'');
+  h+=`<div class="grid2"><section><h2>${esc(me.nome)} · rodada ${n}</h2>`;
+  if(!can)h+=`<p class="note">Mercado fechado. ${hasData(n)?'Pontuação parcial abaixo.':'Este é o time que vai a campo.'}</p>`;
+  h+=`<div class="bar"><select id="esq" ${can?'':'disabled'} aria-label="Esquema">${Object.keys(ESQ).map(f=>`<option ${f===D.f?'selected':''}>${f}</option>`).join('')}</select><span class="money">Custo <b>C$ ${fmt(custo)}</b></span><span class="money">Cartoletas <b>C$ ${fmt(P)}</b></span><span class="money" style="color:${P-custo<0?'var(--bad)':'var(--ok)'}">Saldo <b>C$ ${fmt(P-custo)}</b></span></div>`;
+  h+=`<div class="pitch"><div class="row">${slot('ATA')}</div><div class="row">${slot('MEI')}</div><div class="row">${slot('LAT',0,Math.min(1,nd.LAT))}${slot('ZAG')}${slot('LAT',Math.min(1,nd.LAT))}</div><div class="row">${slot('GOL')}</div></div>`;
+  h+=`<div class="tec"><span class="mut">Técnico</span>${tec?`<b>${esc(tec.n)}</b> <span class="chip">${esc(sig(tec.cl))}</span>`:`<button data-pick="TEC" ${can?'':'disabled'}>+ Escolher técnico</button>`}</div>`;
+  const comp=Object.keys(nd).every(p=>by(p).length===nd[p])&&D.c;
+  if(can)h+=`<div class="bar"><button class="pri grow" id="save" ${comp&&P-custo>=0&&!demo?'':'disabled'}>${demo?'Demonstração: não salva':'Salvar escalação'}</button><button id="clear">Limpar</button></div><p class="mut small">${comp?'Time completo.':`Faltam ${Object.keys(nd).map(p=>nd[p]-by(p).length>0?`${nd[p]-by(p).length} ${p}`:'').filter(Boolean).join(', ')||'0'}${D.c?'':'; toque num jogador para escolher o capitão (pontua 1,5×)'}.`}</p>`;
+  h+=`</section><section><h2>Mercado</h2>`;
+  if(can){h+=`<div class="bar"><select id="fp" aria-label="Posição"><option value="">Todas posições</option>${Object.keys(POS).map(p=>`<option value="${p}" ${S.f.pos===p?'selected':''}>${POS[p]}</option>`).join('')}</select><select id="fc" aria-label="Clube"><option value="">Todos clubes</option>${CL.map(c=>`<option value="${c.id}" ${S.f.cl===c.id?'selected':''}>${c.n}</option>`).join('')}</select><select id="fo" aria-label="Ordem"><option value="p" ${S.f.ord==='p'?'selected':''}>Maior preço</option><option value="pa" ${S.f.ord==='pa'?'selected':''}>Menor preço</option><option value="m" ${S.f.ord==='m'?'selected':''}>Maior média</option></select><input id="fq" class="grow" placeholder="Buscar atleta" value="${esc(S.f.q)}"></div><div class="list" id="mk"></div>`}
+  else h+=`<p class="mut">O mercado reabre quando a rodada terminar e a atualização for feita.</p>`;
+  return h+`</section></div>`}
+function mkList(){const el=$('#mk');if(!el)return;const atl=S.demo||S.atl,D=S.draft,nd=need(D.f),n=cur(),playing=new Set((rod(n)?.jogos||[]).flatMap(j=>[j.m,j.v]));
+  let L=Object.values(atl).filter(a=>(!S.f.pos||a.pos===S.f.pos)&&(!S.f.cl||a.cl===S.f.cl)&&(!S.f.q||a.n.toLowerCase().includes(S.f.q.toLowerCase())));
+  L=L.map(a=>({...a,m:S.demo?null:media(a.id)}));
+  L.sort(S.f.ord==='pa'?(x,y)=>x.p-y.p:S.f.ord==='m'?(x,y)=>(y.m??-99)-(x.m??-99):(x,y)=>y.p-x.p);
+  L=L.slice(0,150);
+  el.innerHTML=L.length?`<table><thead><tr><th>Atleta</th><th>Pos</th><th class="n">Méd</th><th class="n">C$</th><th></th></tr></thead><tbody>${L.map(a=>{const inn=D.a.some(x=>x.id===a.id),full=D.a.filter(x=>x.pos===a.pos).length>=(nd[a.pos]||0),fora=!S.demo&&playing.size&&!playing.has(a.cl);return `<tr><td><b>${esc(a.n)}</b> <span class="chip">${esc(sig(a.cl))}</span>${a.st?` <span class="small st-${esc(a.st)}">${esc(STN[a.st]||a.st)}</span>`:''}${fora?' <span class="small mut">não joga</span>':''}</td><td>${esc(a.pos)}</td><td class="n">${fmt(a.m)}</td><td class="n">${fmt(a.p)}</td><td class="n">${inn?`<button data-rm="${esc(a.id)}" aria-label="Remover">−</button>`:`<button data-add="${esc(a.id)}" ${full?'disabled':''} aria-label="Escalar">+</button>`}</td></tr>`}).join('')}</tbody></table>`:`<p class="mut" style="padding:14px">Nenhum atleta encontrado.</p>`}
+
+function vLiga(){const v=S.ligaV,L=lastN();let a=1,b=99,t='Classificação geral';if(v==='liga'){b=8;t='Fase de liga (R1–R8)'}if(v==='rod'&&L){a=b=L;t=`Rodada ${L}`}
+  const rk=rank(a,b);const closed=n=>(rod(n)?.fechada)||(n<cur())||(n===cur()&&!aberto()&&mercado()!=='pre');
+  return `<h2>${t}</h2><div class="seg" role="group">${[['geral','Geral'],['liga','Fase de liga'],['rod','Última rodada']].map(([k,l])=>`<button data-lv="${k}" aria-pressed="${k===v}">${l}</button>`).join('')}</div><div class="scroll" style="margin-top:14px"><table><thead><tr><th>#</th><th>Time</th><th class="n">Última</th><th class="n">C$</th><th class="n">Pontos</th></tr></thead><tbody>${rk.map((x,i)=>`<tr class="${x.id===S.me?'me':''}"><td>${i+1}</td><td><b>${esc(tname(x.id))}</b><br><span class="mut small">${esc(cname(x.id))}</span></td><td class="n">${fmt(x.last)}</td><td class="n">${fmt(patr(S.times[x.id]))}</td><td class="n"><b>${fmt(x.tot)}</b></td></tr>`).join('')||'<tr><td colspan="5" class="mut">Nenhum time ainda.</td></tr>'}</tbody></table></div>
+  <h3 style="margin-top:28px">Escalações</h3><p class="mut small">Só aparecem depois que o mercado da rodada fecha.</p>${rk.map(x=>{const n=L||cur(),E=eff(S.times[x.id],n);if(!E||!closed(n))return '';return `<details class="box" style="margin-bottom:8px"><summary><b>${esc(tname(x.id))}</b> · ${esc(E.f)} · rodada ${n}</summary><table><tbody>${E.a.map(a=>`<tr><td>${esc(a.pos)}</td><td>${esc(a.n)} <span class="chip">${esc(sig(a.cl))}</span>${a.id===E.c?' <b>(C)</b>':''}</td><td class="n">${fmt(apts(a.id,a.pos,n)*(a.id===E.c?1.5:1))}</td></tr>`).join('')}</tbody></table></details>`}).join('')}`}
+
+function vConfronto(){const P=parts();if(P.length<2)return `<h2>Confronto direto</h2><p class="mut">Precisa de pelo menos 2 times.</p>`;const{tab,res}=confronto();
+  return `<h2>Confronto direto</h2><p class="mut">Rodadas 1 a 8, todos contra todos em duelos 1×1. Vitória 3, empate 1. Com número ímpar de times, quem sobra enfrenta a média da rodada.</p><div class="scroll"><table><thead><tr><th>#</th><th>Time</th><th class="n">P</th><th class="n">V</th><th class="n">E</th><th class="n">D</th><th class="n">Pró</th></tr></thead><tbody>${tab.map((t,i)=>`<tr class="${t.id===S.me?'me':''}"><td>${i+1}</td><td>${esc(tname(t.id))}</td><td class="n"><b>${t.pt}</b></td><td class="n">${t.v}</td><td class="n">${t.e}</td><td class="n">${t.d}</td><td class="n">${fmt(t.pp)}</td></tr>`).join('')}</tbody></table></div>
+  <h3 style="margin-top:28px">Duelos por rodada</h3><div class="bk">${res.map(r=>`<div class="duel"><b>Rodada ${r.n}</b>${r.j.map(d=>`<div><span class="${r.done&&d.pa>d.pb?'w':''}">${d.a?esc(tname(d.a)):'Média'}</span><span>${r.done?fmt(d.pa)+' × '+fmt(d.pb):'×'}</span><span class="${r.done&&d.pb>d.pa?'w':''}">${d.b?esc(tname(d.b)):'Média'}</span></div>`).join('')}</div>`).join('')}</div>`}
+
+function vMata(){const mm=S.cfg?.mm||{semi:[9,10],final:[11,12]},fin=hasData(8)&&rod(8)?.fechada,top=rank(1,8).slice(0,4).map(x=>x.id);
+  const sum=(id,rs)=>{if(!id)return null;let s=0,any=false;for(const n of rs){const p=tpts(S.times[id],n);if(p!=null){s+=p;any=true}}return any?r2(s):null};
+  const duel=(a,b,rs,t)=>{const pa=sum(a,rs),pb=sum(b,rs);return `<div class="duel"><b>${t}</b> <span class="mut small">R${rs.join(' + R')}</span><div><span class="${pa!=null&&pa>(pb??-1e9)?'w':''}">${a?esc(tname(a)):'A definir'}</span><span>${fmt(pa)}</span></div><div><span class="${pb!=null&&pb>(pa??-1e9)?'w':''}">${b?esc(tname(b)):'A definir'}</span><span>${fmt(pb)}</span></div></div>`};
+  const win=(a,b,rs)=>{const pa=sum(a,rs),pb=sum(b,rs);if(pa==null||pb==null)return null;return pa>=pb?a:b};
+  let h=`<h2>Mata-mata</h2><p class="mut">Os 4 primeiros da fase de liga (R1–R8) jogam semifinal (1º × 4º e 2º × 3º, soma das rodadas das quartas e semis do Paulistão) e final (soma das rodadas da final). ${fin?'':'Abaixo, a projeção com a classificação atual.'}</p>`;
+  if(top.length<2)return h+`<p class="mut">Precisa de pelo menos 2 times.</p>`;
+  if(top.length<4){h+=`<div class="bk">${duel(top[0],top[1],[...mm.semi,...mm.final],'Final')}</div>`;return h}
+  const f1=fin?win(top[0],top[3],mm.semi):null,f2=fin?win(top[1],top[2],mm.semi):null;
+  return h+`<div class="bk">${duel(top[0],top[3],mm.semi,'Semifinal 1')}${duel(top[1],top[2],mm.semi,'Semifinal 2')}${duel(f1,f2,mm.final,'Final')}</div>`}
+
+function vJogos(){const rs=rounds();if(!rs.length)return `<h2>Jogos</h2><p class="mut">Tabela ainda não carregada.</p>`;const n=S.jr||lastN()||cur(),r=rod(n);
+  const top=Object.entries(r?.s||{}).map(([id,s])=>{const a=S.atl[id];return{id,a,p:atlPts(s,a?.pos),s}}).sort((x,y)=>y.p-x.p).slice(0,25);
+  return `<h2>Jogos e pontuações</h2><div class="bar"><select id="jr" aria-label="Rodada">${rs.map(x=>`<option value="${x.n}" ${x.n===n?'selected':''}>Rodada ${x.n}${x.fase?' · '+esc(x.fase):''}</option>`).join('')}</select></div><div class="grid2"><section>${jogosHtml(n)}</section><section><h3>Destaques da rodada</h3>${top.length?`<table><tbody>${top.map(x=>`<tr><td><b>${esc(x.a?.n||x.id)}</b> <span class="chip">${esc(sig(x.a?.cl))}</span><br><span class="mut small">${Object.entries(x.s).filter(([k,v])=>v).map(([k,v])=>esc(k)+(v>1?'×'+esc(v):'')).join(' ')}</span></td><td class="n"><b>${fmt(x.p)}</b></td></tr>`).join('')}</tbody></table>`:'<p class="mut">Sem pontuação ainda.</p>'}</section></div>`}
+
+function vVaq(){const f={...FIN0,...(S.cfg?.fin||{})},d={...FIN0.div,...f.div},pg=ids().filter(i=>f.pagos?.[i]),pot=r2((+f.insc||0)*pg.length),nR=S.cfg?.totalRodadas||12;
+  const g=rank(1,99)[0],cf=parts().length>1?confronto().tab[0]:null;
+  const mitos={};for(const r of rounds()){if(!hasData(r.n)||!r.fechada)continue;const b=ids().map(id=>({id,p:tpts(S.times[id],r.n)})).filter(x=>x.p!=null).sort((a,b)=>b.p-a.p)[0];if(b)mitos[b.id]=(mitos[b.id]||0)+1}
+  const val=k=>r2(pot*(+d[k]||0)/100);
+  let h=`<h2>Vaquinha</h2><div class="kpis"><div>Inscrição<b>R$ ${fmt(f.insc)}</b></div><div>Pagos<b>${pg.length} de ${ids().length}</b></div><div>Pote<b>R$ ${fmt(pot)}</b></div></div>
+  <div class="prz">${[['geral','Campeão geral',g?tname(g.id):'–'],['mm','Campeão do mata-mata','Decidido na final'],['conf','Campeão do confronto',cf?tname(cf.id):'–'],['mitos',`Mitos da rodada (${nR} rodadas)`,`R$ ${fmt(val('mitos')/nR)} por mito`]].map(([k,t,l])=>`<div class="box"><span class="mut">${t} · ${esc(d[k])}%</span><b class="big" style="display:block;font-size:36px;margin:6px 0">R$ ${fmt(val(k))}</b><span class="small">${k==='mitos'?esc(l):'Líder hoje: '+esc(l)}</span></div>`).join('')}</div>`;
+  if(Object.keys(mitos).length)h+=`<h3 style="margin-top:24px">Mitos até agora</h3><p>${Object.entries(mitos).map(([id,c])=>`${esc(tname(id))}: ${c}× (R$ ${fmt(c*val('mitos')/nR)})`).join(' · ')}</p>`;
+  h+=`<h3 style="margin-top:24px">Pagamentos</h3><table><tbody>${ids().map(id=>`<tr><td>${esc(tname(id))} <span class="mut small">${esc(cname(id))}</span></td><td class="n">${S.admOk?`<button data-pay="${esc(id)}">${f.pagos?.[id]?'Pago ✓':'Marcar pago'}</button>`:(f.pagos?.[id]?'<b style="color:var(--ok)">Pago</b>':'<span class="mut">Pendente</span>')}</td></tr>`).join('')}</tbody></table>`;
+  if(S.admOk)h+=`<details class="box" style="margin-top:20px"><summary><b>Configurar vaquinha (só você vê)</b></summary><form id="fFin" class="inl" style="margin-top:12px"><label>Inscrição (R$)<input name="insc" type="number" min="0" step="1" value="${esc(f.insc)}"></label>${[['geral','Campeão geral %'],['mm','Mata-mata %'],['conf','Confronto %'],['mitos','Mitos %']].map(([k,l])=>`<label>${l}<input name="${k}" type="number" min="0" max="100" value="${esc(d[k])}"></label>`).join('')}<button class="pri">Salvar</button></form></details>`;
+  if(S.admOk)h+=`<details class="box" style="margin-top:12px"><summary><b>Controle manual do mercado (reserva)</b></summary><form id="fMk" class="inl" style="margin-top:12px"><label>Rodada<input name="rodada" type="number" min="1" max="12" value="${esc(cur())}"></label><label>Mercado<select name="mercado">${['pre','aberto','fechado','fim'].map(m=>`<option ${m===mercado()?'selected':''}>${m}</option>`).join('')}</select></label><label>Fechamento<input name="fechamento" type="datetime-local" value="${esc((S.cfg?.fechamento||'').slice(0,16))}"></label><button class="pri">Aplicar</button><p class="mut small">A tarefa agendada faz isso sozinha. Use só se algo travar.</p></form></details><details class="box" style="margin-top:12px"><summary><b>Trocar PIN de um amigo</b></summary><form id="fPin" class="inl" style="margin-top:12px"><label>Time<select name="t">${ids().map(i=>`<option value="${esc(i)}">${esc(tname(i))}</option>`).join('')}</select></label><label>Novo PIN<input name="novo" required inputmode="numeric" pattern="[0-9]{4,8}"></label><button class="pri">Trocar</button></form></details>`;
+  else h+=`<details class="box" style="margin-top:20px"><summary>Sou o organizador</summary><form id="fAdm" class="inl" style="margin-top:12px"><label>PIN do organizador<input name="pin" required inputmode="numeric" autocomplete="off"></label><button class="pri">Entrar como organizador</button></form></details>`;
+  return h}
+
+function vRegras(){const t=(o,n)=>`<table class="rules"><tbody>${Object.keys(o).map(k=>`<tr><td><span class="chip">${k}</span></td><td>${n[k]}</td><td>${o[k]>0?'+':''}${String(o[k]).replace('.',',')}</td></tr>`).join('')}</tbody></table>`;
+  return `<h2>Regras</h2><div class="grid2"><section>
+  <h3>Escalação</h3><p>11 jogadores + 1 técnico, em um dos esquemas: ${Object.keys(ESQ).join(', ')}. Escolha um capitão: ele pontua 1,5×. Se você não mexer, o time da rodada anterior é mantido.</p>
+  <h3>Cartoletas</h3><p>Todo mundo começa com C$ 100. O custo do time não pode passar das suas cartoletas. Depois de cada rodada, o preço de quem jogou muda: <b>variação = 0,3 × (pontos − 0,4 × preço)</b>, com preço mínimo de C$ 1. A valorização dos atletas que você escalou entra no seu patrimônio.</p>
+  <h3>Mercado</h3><p>Abre quando a rodada anterior é processada e fecha no horário do primeiro jogo da rodada. Jogadores de clube que não joga na rodada não pontuam (atenção no mata-mata do Paulistão).</p>
+  <h3>Competições</h3><p><b>Liga geral:</b> soma de todas as rodadas. <b>Confronto direto:</b> R1–R8, duelos 1×1. <b>Mata-mata:</b> top 4 da fase de liga, semifinal e final somando as rodadas eliminatórias. <b>Mito:</b> maior pontuação de cada rodada.</p>
+  <h3>Calendário 1ª fase</h3><p>R1 10/01 · R2 13/01 · R3 17/01 · R4 20/01 · R5 24/01 · R6 31/01 · R7 06/02 · R8 14/02. Depois: quartas, semi e final (até 07/03). Datas-base da FPF, podem mudar.</p>
+  </section><section><h3>Scouts dos atletas</h3>${t(SC,SCN)}<h3 style="margin-top:20px">Técnico</h3>${t(SCT,SCTN)}<p class="mut small">Scouts escolhidos por serem verificáveis em fichas técnicas e súmulas públicas. Atualização feita após cada rodada.</p></section></div>`}
+
+/* ---------- render & events ---------- */
+function render(){
+  const ae=document.activeElement;if(ae&&ae.id==='fq'){S.pend=1;return}
+  S.tab=(location.hash.slice(1)||'inicio');if(!TABS.some(t=>t[0]===S.tab))S.tab='inicio';
+  $('#tabs').innerHTML=TABS.map(([k,l])=>`<a href="#${k}" ${k===S.tab?'aria-current="page"':''}>${l}</a>`).join('');
+  const st=$('#status span');st.textContent=!S.cfg?'Conectando…':mercado()==='pre'?'Pré-temporada':aberto()?`Mercado aberto · R${cur()}`:mercado()==='fim'?'Temporada encerrada':`Rodada ${cur()} em andamento`;
+  const w=$('#who');if(S.me&&S.times[S.me]){w.hidden=false;w.innerHTML=`${esc(tname(S.me))}${S.admOk?' · organizador':''} <button id="sair">Sair</button>`}else if(S.admOk){w.hidden=false;w.innerHTML=`Organizador <button id="sair">Sair</button>`}else w.hidden=true;
+  const V={inicio:vInicio,escalar:vEscalar,liga:vLiga,confronto:vConfronto,matamata:vMata,jogos:vJogos,vaquinha:vVaq,regras:vRegras}[S.tab];
+  try{$('#view').innerHTML=V()}catch(e){$('#view').innerHTML=`<p class="note">Erro ao montar a tela: ${esc(e.message)}</p>`}
+  mkList()}
+function demoAtl(){const o={},nm=['Silva','Souza','Lima','Costa','Rocha','Alves','Pereira','Nunes','Ramos','Melo'];let i=0;const big=new Set(['cor','pal','san','spa','rbb','mir']);for(const c of CL)for(const[p,k]of[['GOL',2],['LAT',3],['ZAG',4],['MEI',5],['ATA',4],['TEC',1]])for(let j=0;j<k;j++){const id=`demo-${c.id}-${p}-${j}`;o[id]={id,n:`${p==='TEC'?'Téc.':'Fictício'} ${nm[i++%10]} ${j+1}`,pos:p,cl:c.id,p:r2((big.has(c.id)?6:3)+((i*7)%9)*.8+(p==='ATA'?2:0)),st:'provavel'}}return o}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const D=S.draft,atl=S.demo||S.atl;
+  if(b.dataset.go){location.hash=b.dataset.go;return}
+  if(b.id==='demo'){S.demo=demoAtl();S.draft={f:'4-3-3',a:[],c:null};render();return}
+  if(b.id==='demoOff'){S.demo=null;S.draft=null;render();return}
+  if(b.dataset.pick){S.f.pos=b.dataset.pick;S.f.cl='';render();$('#mk')?.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(b.dataset.add){const a=atl[b.dataset.add];if(!a)return;const nd=need(D.f);if(D.a.filter(x=>x.pos===a.pos).length>=(nd[a.pos]||0)){toast('Posição completa neste esquema.');return}D.a.push({id:a.id,n:a.n,pos:a.pos,cl:a.cl,p:a.p});render();return}
+  if(b.dataset.rm){D.a=D.a.filter(x=>x.id!==b.dataset.rm);if(D.c===b.dataset.rm)D.c=null;render();return}
+  if(b.dataset.cap){const id=b.dataset.cap;if(D.c===id){D.a=D.a.filter(x=>x.id!==id);D.c=null}else{const a=D.a.find(x=>x.id===id);if(a&&a.pos!=='TEC')D.c=id;toast('Capitão definido. Toque de novo para remover o jogador.')}render();return}
+  if(b.id==='clear'){S.draft={f:D.f,a:[],c:null};render();return}
+  if(b.dataset.lv){S.ligaV=b.dataset.lv;render();return}
+  if(b.id==='save'){if(!aberto()){toast('Mercado fechado.');return}const tid=(S.admOk&&S.as)||S.me,pin=(S.admOk&&S.as)?S.adm:S.pin;b.disabled=true;try{await rpc('salvar_escalacao',{p_time:tid,p_pin:pin,p_esquema:D.f,p_ids:D.a.map(a=>a.id),p_capitao:D.c});S.mine=JSON.parse(JSON.stringify(D));S.mineFor=tid;toast('Escalação salva!');load()}catch(err){toast('Não foi possível salvar: '+err.message)}b.disabled=false;return}
+  if(b.id==='sair'){LS.set('fp27',null);LS.set('fp27adm',null);S.me=S.pin=S.adm=null;S.admOk=false;S.as=null;S.mine=null;S.draft=null;render();return}
+  if(b.dataset.pay&&S.admOk){const f={...FIN0,...(S.cfg?.fin||{})};const pagos={...(f.pagos||{})};pagos[b.dataset.pay]=!pagos[b.dataset.pay];try{await rpc('admin_fin',{p_pin:S.adm,p_fin:{...f,pagos}});load()}catch(err){toast('Erro: '+err.message)}return}
+});
+document.addEventListener('submit',async e=>{e.preventDefault();const F=new FormData(e.target),btn=e.target.querySelector('button');const go=async(fn)=>{btn&&(btn.disabled=true);try{await fn()}catch(err){toast(err.message)}btn&&(btn.disabled=false)};
+  if(e.target.id==='fTime')go(async()=>{const pin=String(F.get('pin'));const id=await rpc('criar_time',{p_nome:String(F.get('nome')).trim(),p_apelido:String(F.get('cartola')).trim(),p_pin:pin});S.me=id;S.pin=pin;LS.set('fp27',{id,pin});toast('Time criado! Bem-vindo à liga.');await load()});
+  if(e.target.id==='fLogin')go(async()=>{const id=String(F.get('id')),pin=String(F.get('pin'));await rpc('verificar_pin',{p_time:id,p_pin:pin});S.me=id;S.pin=pin;S.draft=null;S.mine=null;LS.set('fp27',{id,pin});toast('Você entrou.');await load()});
+  if(e.target.id==='fAdm')go(async()=>{const pin=String(F.get('pin'));await rpc('verificar_admin',{p_pin:pin});S.adm=pin;S.admOk=true;LS.set('fp27adm',pin);toast('Modo organizador ativo.');render()});
+  if(e.target.id==='fFin')go(async()=>{const f={...FIN0,...(S.cfg?.fin||{})};f.insc=+F.get('insc')||0;f.div={geral:+F.get('geral')||0,mm:+F.get('mm')||0,conf:+F.get('conf')||0,mitos:+F.get('mitos')||0};const t=Object.values(f.div).reduce((x,y)=>x+y,0);if(t!==100)throw new Error(`A divisão soma ${t}%. Ajuste para 100%.`);await rpc('admin_fin',{p_pin:S.adm,p_fin:f});toast('Vaquinha salva.');await load()});
+  if(e.target.id==='fMk')go(async()=>{const fe=F.get('fechamento');await rpc('admin_mercado',{p_pin:S.adm,p_rodada:+F.get('rodada')||1,p_mercado:F.get('mercado'),p_fechamento:fe?fe+':00-03:00':null});toast('Mercado atualizado.');await load()});
+  if(e.target.id==='fPin')go(async()=>{await rpc('admin_novo_pin',{p_pin:S.adm,p_time:F.get('t'),p_novo:String(F.get('novo'))});toast('PIN trocado.')});
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='esq'){const D=S.draft;D.f=t.value;const nd=need(D.f),cnt={};D.a=D.a.filter(a=>(cnt[a.pos]=(cnt[a.pos]||0)+1)<=(nd[a.pos]||0));if(D.c&&!D.a.some(a=>a.id===D.c))D.c=null;render()}
+  if(t.id==='asTeam'){S.as=t.value;S.draft=null;S.mine=null;loadMine().then(render);return}
+  if(t.id==='fp'){S.f.pos=t.value;mkList()}if(t.id==='fc'){S.f.cl=t.value;mkList()}if(t.id==='fo'){S.f.ord=t.value;mkList()}if(t.id==='jr'){S.jr=+t.value;render()}});
+document.addEventListener('input',e=>{if(e.target.id==='fq'){S.f.q=e.target.value;mkList()}});
+document.addEventListener('focusout',e=>{if(e.target.id==='fq'&&S.pend){S.pend=0;setTimeout(render,0)}});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();
+
+async function loadMine(){const tid=(S.admOk&&S.as)||S.me,pin=(S.admOk&&S.as)?S.adm:S.pin;if(!tid||!pin||!S.cfg)return;try{const m=await rpc('minha_escalacao',{p_time:tid,p_pin:pin,p_rodada:cur()});S.mine=m?{f:m.f,a:m.a,c:m.c}:null;S.mineFor=tid;if(S.times[tid]&&m)S.times[tid]['e'+m.rodada]={f:m.f,a:m.a,c:m.c};const p=await rpc('patrimonio',{t:tid});S.patr={...(S.patr||{}),[tid]:+p}}catch(err){if(/PIN/.test(err.message)&&tid===S.me){LS.set('fp27',null);S.me=S.pin=null;toast('Entre de novo com seu PIN.')}}}
+async function load(){try{
+  const [cfg,atl,rods,sc,tms,esc]=await Promise.all([get('config?select=*'),get('atletas?select=*&order=id'),get('rodadas?select=*&order=n'),get('scouts?select=rodada,atleta_id,s,preco_antes,preco_depois&order=rodada,atleta_id'),get('times?select=id,nome,apelido,criado&order=nome'),get('escalacoes?select=time_id,rodada,esquema,atletas,capitao&order=rodada')]);
+  const c=cfg[0]||{};S.cfg={rodada:c.rodada,mercado:c.mercado,fechamento:c.fechamento,totalRodadas:c.total_rodadas,mm:c.mm,fin:c.fin,participantes:c.participantes};
+  const A={};for(const a of atl)if(a.ativo||true)A[a.id]={id:a.id,n:a.nome,pos:a.pos,cl:a.clube,p:+a.preco,st:a.status,ativo:a.ativo};S.atl=A;
+  const R={};for(const r of rods)R['r'+r.n]={n:r.n,fase:r.fase,data:r.data,fechada:r.fechada,jogos:r.jogos||[],s:{},preco:{}};
+  for(const x of sc){const r=R['r'+x.rodada];if(!r)continue;r.s[x.atleta_id]=x.s;if(x.preco_antes!=null&&x.preco_depois!=null)r.preco[x.atleta_id]=[+x.preco_antes,+x.preco_depois]}S.rod=R;
+  const T={};for(const t of tms)T[t.id]={nome:t.nome,cartola:t.apelido};for(const e of esc)if(T[e.time_id])T[e.time_id]['e'+e.rodada]={f:e.esquema,a:e.atletas,c:e.capitao};S.times=T;
+  if(S.me&&!T[S.me]){S.me=S.pin=null;LS.set('fp27',null)}
+  if(S.adm&&!S.admOk){try{await rpc('verificar_admin',{p_pin:S.adm});S.admOk=true}catch{S.adm=null;LS.set('fp27adm',null)}}
+  await loadMine();S.err='';
+}catch(err){S.err='Não foi possível carregar a liga agora. Tente recarregar. ('+err.message+')';S.cfg=S.cfg||{}}
+  render()}
+load();setInterval(()=>{if(document.visibilityState==='visible'&&document.activeElement?.tagName!=='INPUT')load()},90000);
+}
+</script>
+</body>
+</html>
